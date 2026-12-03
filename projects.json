@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2025-06-01T08:00:00Z",
+  "updatedAt": "2026-12-03T12:00:00Z",
   "projects": [
     {
       "id": "okhttp",
@@ -19,6 +19,15 @@
       "github": "coil-kt/coil",
       "gitee": null,
       "tags": ["image", "compose", "kotlin"]
+    },
+    {
+      "id": "notify-bridge",
+      "name": "NotifyBridge",
+      "description": "同步手机通知至电脑。",
+      "category": "工具",
+      "github": null,
+      "gitee": "buyili/notify-bridge",
+      "tags": ["notification", "sync", "android"]
     }
   ]
 }
