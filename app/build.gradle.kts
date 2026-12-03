@@ -21,10 +21,10 @@ android {
         buildConfigField(
             "String",
             "INDEX_URLS",
-            "\"https://cdn.jsdelivr.net/gh/libuy/oss-hub@main/projects.json," +
-            "https://raw.githubusercontent.com/libuy/oss-hub/main/projects.json\""
+            "\"https://cdn.jsdelivr.net/gh/buyili/oss-hub@main/projects.json," +
+            "https://raw.githubusercontent.com/buyili/oss-hub/main/projects.json\""
         )
-        buildConfigField("String", "REPO_OWNER", "\"libuy\"")
+        buildConfigField("String", "REPO_OWNER", "\"buyili\"")
         buildConfigField("String", "REPO_NAME", "\"oss-hub\"")
     }
 
