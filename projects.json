@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updatedAt": "2025-06-01T08:00:00Z",
+  "projects": [
+    {
+      "id": "okhttp",
+      "name": "OkHttp",
+      "description": "Square 出品的 HTTP 客户端，Android 生态最常用的网络库之一。",
+      "category": "网络",
+      "github": "square/okhttp",
+      "gitee": null,
+      "tags": ["http", "network", "android"]
+    },
+    {
+      "id": "coil",
+      "name": "Coil",
+      "description": "Android 端的协程友好图片加载库，Compose 首选。",
+      "category": "图片",
+      "github": "coil-kt/coil",
+      "gitee": null,
+      "tags": ["image", "compose", "kotlin"]
+    }
+  ]
+}

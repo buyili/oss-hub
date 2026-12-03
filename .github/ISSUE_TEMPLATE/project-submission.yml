@@ -1,0 +1,15 @@
+name: 收录项目
+description: 提交一个开源项目到 projects.json
+title: "[收录] "
+labels: ["project-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: "由 OSSHub App 自动生成，请勿修改代码块内的内容。"
+  - type: textarea
+    id: payload
+    attributes:
+      label: 项目信息
+      render: json
+    validations:
+      required: true
