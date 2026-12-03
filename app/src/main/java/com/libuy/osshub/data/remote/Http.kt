@@ -1,19 +1,26 @@
 package com.libuy.osshub.data.remote
 
+import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.*
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.logging.HttpLoggingInterceptor
 import java.util.concurrent.TimeUnit
 
 class ApiException(val code: Int, msg: String) : Exception("HTTP $code: $msg")
 
 object Http {
+    private const val TAG = "OSSHub-Http"
+
     val client: OkHttpClient = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .followRedirects(true)
+        .addInterceptor(HttpLoggingInterceptor { msg -> Log.d(TAG, msg) }.apply {
+            level = HttpLoggingInterceptor.Level.BASIC
+        })
         .build()
 
     val json = Json {
@@ -25,6 +32,7 @@ object Http {
 
     suspend fun get(url: String, headers: Map<String, String> = emptyMap()): String =
         withContext(Dispatchers.IO) {
+            Log.d(TAG, "GET $url")
             val req = Request.Builder()
                 .url(url)
                 .apply {
@@ -32,9 +40,15 @@ object Http {
                     headers.forEach { (k, v) -> header(k, v) }
                 }
                 .build()
-            client.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) throw ApiException(resp.code, resp.message)
-                resp.body?.string() ?: throw ApiException(-1, "empty body")
+            try {
+                client.newCall(req).execute().use { resp ->
+                    Log.d(TAG, "-> ${resp.code} ${resp.message}")
+                    if (!resp.isSuccessful) throw ApiException(resp.code, resp.message)
+                    resp.body?.string() ?: throw ApiException(-1, "empty body")
+                }
+            } catch (t: Throwable) {
+                Log.e(TAG, "请求失败: ${t.message}", t)
+                throw t
             }
         }
 }
