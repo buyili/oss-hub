@@ -1,0 +1,86 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "env": {
+            "JAVA_HOME": "C:\\Users\\libuy\\.jdks\\corretto-17.0.13",
+            "ANDROID_HOME": "D:\\Users\\libuy\\AppData\\Local\\Android\\Sdk"
+        }
+    },
+    "tasks": [
+        {
+            "label": "Gradle: Assemble Debug",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["assembleDebug", "--no-daemon"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Gradle: Assemble Release",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["assembleRelease", "--no-daemon"],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Gradle: Install Debug",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["installDebug", "--no-daemon"],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Gradle: Clean",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["clean", "--no-daemon"],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Gradle: Refresh Dependencies",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["--refresh-dependencies", "dependencies", "--no-daemon"],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Gradle: Version",
+            "type": "shell",
+            "command": ".\\gradlew.bat",
+            "args": ["--version"],
+            "group": "build",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        }
+    ]
+}

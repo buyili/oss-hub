@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "android",
+            "name": "Attach to OssHub Debug",
+            "request": "attach",
+            "applicationId": "com.libuy.osshub",
+            "projectName": "app"
+        }
+    ]
+}
